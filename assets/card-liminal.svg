@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="190" viewBox="0 0 270 190" role="img" aria-label="liminal: calibrates LLM judges against human labels with Item Response Theory.">
+  <style>
+    .d { fill: #00E5FF; animation: settle 6s ease-in-out infinite; }
+    @keyframes settle { 0%, 15% { transform: translate(var(--x), var(--y)); opacity: .45; } 55%, 85% { transform: none; opacity: 1; } 100% { transform: translate(var(--x), var(--y)); opacity: .45; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="270" height="190" rx="12" fill="#111111"/>
+  <rect x=".5" y=".5" width="269" height="189" rx="12" fill="none" stroke="#00E5FF" stroke-opacity=".18"/>
+  <text x="20" y="32" fill="#00E5FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.5">RESEARCH · PYTHON</text>
+  <text x="20" y="60" fill="#fff" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">liminal</text>
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#fff" fill-opacity=".65">
+    <text x="20" y="82">Calibrates LLM judges against human</text>
+    <text x="20" y="98">labels with Item Response Theory.</text>
+  </g>
+  <g transform="translate(20 112)">
+    <line x1="0" y1="62" x2="230" y2="62" stroke="#fff" stroke-opacity=".12"/>
+    <line x1="0" y1="62" x2="230" y2="2" stroke="#00E5FF" stroke-opacity=".35" stroke-dasharray="3 4"/>
+    <circle class="d" cx="20" cy="56.8" r="3" style="--x:0px;--y:-22px"/>
+    <circle class="d" cx="55" cy="47.7" r="3" style="--x:0px;--y:14px;animation-delay:-.4s"/>
+    <circle class="d" cx="90" cy="38.5" r="3" style="--x:0px;--y:-18px;animation-delay:-.8s"/>
+    <circle class="d" cx="125" cy="29.4" r="3" style="--x:0px;--y:20px;animation-delay:-1.2s"/>
+    <circle class="d" cx="160" cy="20.3" r="3" style="--x:0px;--y:-12px;animation-delay:-1.6s"/>
+    <circle class="d" cx="195" cy="11.1" r="3" style="--x:0px;--y:24px;animation-delay:-2s"/>
+  </g>
+</svg>

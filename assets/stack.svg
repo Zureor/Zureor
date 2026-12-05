@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="56" viewBox="0 0 840 56" role="img" aria-label="Stack: TypeScript, Next.js, React, PostgreSQL, AWS, Docker, Python, Three.js, Power BI, Local LLMs">
+  <style>
+    .belt { animation: belt 32s linear infinite; }
+    @keyframes belt { to { transform: translateX(-1200px); } }
+    text { font: 500 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #fff; fill-opacity: .8; }
+    .dot { fill: #00E5FF; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <linearGradient id="fade" x1="0" x2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff"/>
+      <stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="m"><rect width="840" height="56" fill="url(#fade)"/></mask>
+    <g id="set">
+      <circle class="dot" cx="10" cy="28" r="3"/><text x="22" y="33">TypeScript</text>
+      <circle class="dot" cx="130" cy="28" r="3"/><text x="142" y="33">Next.js</text>
+      <circle class="dot" cx="250" cy="28" r="3"/><text x="262" y="33">React</text>
+      <circle class="dot" cx="370" cy="28" r="3"/><text x="382" y="33">PostgreSQL</text>
+      <circle class="dot" cx="490" cy="28" r="3"/><text x="502" y="33">AWS</text>
+      <circle class="dot" cx="610" cy="28" r="3"/><text x="622" y="33">Docker</text>
+      <circle class="dot" cx="730" cy="28" r="3"/><text x="742" y="33">Python</text>
+      <circle class="dot" cx="850" cy="28" r="3"/><text x="862" y="33">Three.js</text>
+      <circle class="dot" cx="970" cy="28" r="3"/><text x="982" y="33">Power BI</text>
+      <circle class="dot" cx="1090" cy="28" r="3"/><text x="1102" y="33">Local LLMs</text>
+    </g>
+  </defs>
+  <rect width="840" height="56" rx="12" fill="#111111"/>
+  <g mask="url(#m)">
+    <g class="belt"><use href="#set"/><use href="#set" x="1200"/></g>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="160" viewBox="0 0 840 160" role="img" aria-label="Now: last active 2026-12-03">
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .live { animation: live 1.6s ease-in-out infinite; }
+    @keyframes live { 50% { opacity: .25; } }
+    .ring { transform-box: fill-box; transform-origin: center; animation: ring 1.6s ease-out infinite; }
+    @keyframes ring { from { transform: scale(1); opacity: .6; } to { transform: scale(3); opacity: 0; } }
+    .in { animation: in .6s ease-out both; }
+    @keyframes in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="840" height="160" rx="14" fill="#111111"/>
+  <rect x=".5" y=".5" width="839" height="159" rx="14" fill="none" stroke="#00E5FF" stroke-opacity=".18"/>
+  <circle class="ring" cx="46" cy="40" r="5" fill="#00E5FF"/>
+  <circle class="live" cx="46" cy="40" r="5" fill="#00E5FF"/>
+  <text x="62" y="45" class="mono" font-size="13" fill="#00E5FF" letter-spacing="2">NOW · REFRESHED DAILY</text>
+  <text x="40" y="80" class="sans" font-size="22" font-weight="700" fill="#fff">Last active 2026-12-03</text>
+  <text x="40" y="112" class="mono" font-size="13" fill="#00E5FF">Primark-Compliance-Report-Generator</text><text x="40" y="132" class="sans" font-size="15" fill="#fff" fill-opacity=".85">“README: Mail.ReadWrite wording after review”</text>
+  <line x1="440" y1="28" x2="440" y2="132" stroke="#fff" stroke-opacity=".08"/>
+  <text x="470" y="40" class="mono" font-size="11" fill="#fff" fill-opacity=".45" letter-spacing="2">RECENTLY PUSHED</text>
+    <g transform="translate(470 64)"><g style="animation-delay:0.30s" class="in"><circle cx="0" cy="-4" r="3" fill="#00E5FF"/><text x="14" y="0" class="mono" font-size="14" fill="#fff" fill-opacity=".85">portfolio.v2</text><text x="330" y="0" class="mono" font-size="12" fill="#fff" fill-opacity=".45" text-anchor="end">2026-11-14</text></g></g>
+    <g transform="translate(470 92)"><g style="animation-delay:0.45s" class="in"><circle cx="0" cy="-4" r="3" fill="#00E5FF"/><text x="14" y="0" class="mono" font-size="14" fill="#fff" fill-opacity=".85">manwha-paperback</text><text x="330" y="0" class="mono" font-size="12" fill="#fff" fill-opacity=".45" text-anchor="end">2026-10-15</text></g></g>
+    <g transform="translate(470 120)"><g style="animation-delay:0.60s" class="in"><circle cx="0" cy="-4" r="3" fill="#00E5FF"/><text x="14" y="0" class="mono" font-size="14" fill="#fff" fill-opacity=".85">liminal</text><text x="330" y="0" class="mono" font-size="12" fill="#fff" fill-opacity=".45" text-anchor="end">2026-08-06</text></g></g>
+</svg>

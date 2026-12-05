@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="320" viewBox="0 0 840 320" role="img" aria-label="Carton Connect: carton ordering portal for Primark's export programme at PAC-D. 10 million order lines load-tested, 6 roles, spec to live in 3 weeks, built solo.">
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .live { animation: live 1.6s ease-in-out infinite; }
+    @keyframes live { 50% { opacity: .25; } }
+    .track-fill { stroke-dasharray: 620; animation: fill 8s ease-in-out infinite; }
+    @keyframes fill {
+      0%, 10% { stroke-dashoffset: 620; } 30%, 40% { stroke-dashoffset: 413; }
+      60%, 70% { stroke-dashoffset: 207; } 90%, 97% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 620; }
+    }
+    .carton { animation: move 8s ease-in-out infinite; }
+    @keyframes move {
+      0%, 10% { transform: translateX(-620px); } 30%, 40% { transform: translateX(-413px); }
+      60%, 70% { transform: translateX(-207px); } 90%, 95% { transform: translateX(0); opacity: 1; }
+      99% { transform: translateX(0); opacity: 0; } 100% { transform: translateX(-620px); opacity: 0; }
+    }
+    .node { fill: #00E5FF; stroke: #00E5FF; }
+    .n1 { animation: n1 8s infinite; } .n2 { animation: n2 8s infinite; } .n3 { animation: n3 8s infinite; }
+    @keyframes n1 { 0%, 29% { fill: #111; } 30%, 97% { fill: #00E5FF; } 100% { fill: #111; } }
+    @keyframes n2 { 0%, 59% { fill: #111; } 60%, 97% { fill: #00E5FF; } 100% { fill: #111; } }
+    @keyframes n3 { 0%, 89% { fill: #111; } 90%, 97% { fill: #00E5FF; } 100% { fill: #111; } }
+    .stat { opacity: 0; animation: rise .8s ease-out forwards; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .stat { opacity: 1; } }
+  </style>
+  <rect width="840" height="320" rx="14" fill="#111111"/>
+  <rect x=".5" y=".5" width="839" height="319" rx="14" fill="none" stroke="#00E5FF" stroke-opacity=".18"/>
+
+  <text class="mono" x="40" y="48" fill="#00E5FF" font-size="13" letter-spacing="2">FLAGSHIP · IN PRODUCTION</text>
+  <text class="sans" x="40" y="88" fill="#fff" font-size="34" font-weight="700">Carton Connect</text>
+  <text class="sans" x="40" y="116" fill="#fff" fill-opacity=".7" font-size="15">Carton ordering portal for Primark's export programme at PAC-D. Replaced email chains and spreadsheets.</text>
+  <g transform="translate(660 40)">
+    <rect width="140" height="26" rx="13" fill="#00E5FF" fill-opacity=".1" stroke="#00E5FF" stroke-opacity=".4"/>
+    <circle class="live" cx="16" cy="13" r="4" fill="#00E5FF"/>
+    <text class="mono" x="28" y="17.5" fill="#00E5FF" font-size="12">live on AWS</text>
+  </g>
+
+  <line x1="110" y1="170" x2="730" y2="170" stroke="#fff" stroke-opacity=".15" stroke-width="2"/>
+  <line class="track-fill" x1="110" y1="170" x2="730" y2="170" stroke="#00E5FF" stroke-width="2"/>
+  <circle class="node" cx="110" cy="170" r="7"/>
+  <circle class="node n1" cx="317" cy="170" r="7"/>
+  <circle class="node n2" cx="523" cy="170" r="7"/>
+  <circle class="node n3" cx="730" cy="170" r="7"/>
+  <g class="mono" font-size="12" fill="#fff" fill-opacity=".75" text-anchor="middle" letter-spacing="1">
+    <text x="110" y="200">PLACED</text><text x="317" y="200">ACCEPTED</text>
+    <text x="523" y="200">DELIVERED</text><text x="730" y="200">COMPLETED</text>
+  </g>
+  <g transform="translate(730 0)">
+    <g class="carton">
+      <g transform="translate(-14 128)" fill="none" stroke="#00E5FF" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M0 8 L14 0 L28 8 L14 16 Z" fill="#00E5FF" fill-opacity=".15"/>
+        <path d="M0 8 V26 L14 34 V16 M28 8 V26 L14 34"/>
+        <path d="M7 4 L21 12" stroke-opacity=".6"/>
+      </g>
+    </g>
+  </g>
+
+  <line x1="40" y1="232" x2="800" y2="232" stroke="#fff" stroke-opacity=".08"/>
+  <g class="sans">
+    <g class="stat" style="animation-delay:.2s">
+      <text x="40" y="272" fill="#00E5FF" font-size="28" font-weight="700">10M</text>
+      <text x="40" y="294" fill="#fff" fill-opacity=".6" font-size="13">order lines load-tested</text>
+    </g>
+    <g class="stat" style="animation-delay:.4s">
+      <text x="235" y="272" fill="#00E5FF" font-size="28" font-weight="700">6 roles</text>
+      <text x="235" y="294" fill="#fff" fill-opacity=".6" font-size="13">isolated in app and database</text>
+    </g>
+    <g class="stat" style="animation-delay:.6s">
+      <text x="450" y="272" fill="#00E5FF" font-size="28" font-weight="700">3 weeks</text>
+      <text x="450" y="294" fill="#fff" fill-opacity=".6" font-size="13">approved spec to live portal</text>
+    </g>
+    <g class="stat" style="animation-delay:.8s">
+      <text x="655" y="272" fill="#00E5FF" font-size="28" font-weight="700">Solo</text>
+      <text x="655" y="294" fill="#fff" fill-opacity=".6" font-size="13">design, code, infra, release</text>
+    </g>
+  </g>
+</svg>

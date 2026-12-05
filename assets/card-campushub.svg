@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="190" viewBox="0 0 270 190" role="img" aria-label="SEU CampusHub: event platform for Southeast University students and admins.">
+  <style>
+    .c { fill: #fff; fill-opacity: .12; animation: ev 7s steps(1) infinite; }
+    @keyframes ev { 0% { fill: #fff; fill-opacity: .12; } 8%, 85% { fill: #00E5FF; fill-opacity: 1; } 100% { fill: #fff; fill-opacity: .12; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="270" height="190" rx="12" fill="#111111"/>
+  <rect x=".5" y=".5" width="269" height="189" rx="12" fill="none" stroke="#00E5FF" stroke-opacity=".18"/>
+  <text x="20" y="32" fill="#00E5FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.5">WEB · TYPESCRIPT</text>
+  <text x="20" y="60" fill="#fff" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">SEU CampusHub</text>
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#fff" fill-opacity=".65">
+    <text x="20" y="82">Discover, register and manage events</text>
+    <text x="20" y="98">at Southeast University.</text>
+  </g>
+  <g transform="translate(24 118)">
+    <rect class="c" x="0" y="0" width="22" height="22" rx="5" style="animation-delay:.2s"/>
+    <rect x="32" y="0" width="22" height="22" rx="5" fill="#fff" fill-opacity=".12"/>
+    <rect class="c" x="64" y="0" width="22" height="22" rx="5" style="animation-delay:.9s"/>
+    <rect x="96" y="0" width="22" height="22" rx="5" fill="#fff" fill-opacity=".12"/>
+    <rect x="128" y="0" width="22" height="22" rx="5" fill="#fff" fill-opacity=".12"/>
+    <rect class="c" x="160" y="0" width="22" height="22" rx="5" style="animation-delay:1.6s"/>
+    <rect x="192" y="0" width="22" height="22" rx="5" fill="#fff" fill-opacity=".12"/>
+    <rect x="0" y="30" width="22" height="22" rx="5" fill="#fff" fill-opacity=".12"/>
+    <rect class="c" x="32" y="30" width="22" height="22" rx="5" style="animation-delay:2.3s"/>
+    <rect x="64" y="30" width="22" height="22" rx="5" fill="#fff" fill-opacity=".12"/>
+    <rect x="96" y="30" width="22" height="22" rx="5" fill="#fff" fill-opacity=".12"/>
+    <rect class="c" x="128" y="30" width="22" height="22" rx="5" style="animation-delay:3s"/>
+    <rect x="160" y="30" width="22" height="22" rx="5" fill="#fff" fill-opacity=".12"/>
+    <rect class="c" x="192" y="30" width="22" height="22" rx="5" style="animation-delay:3.7s"/>
+  </g>
+</svg>
