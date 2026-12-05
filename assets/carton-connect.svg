@@ -29,7 +29,7 @@
 
   <text class="mono" x="40" y="48" fill="#00E5FF" font-size="13" letter-spacing="2">FLAGSHIP · IN PRODUCTION</text>
   <text class="sans" x="40" y="88" fill="#fff" font-size="34" font-weight="700">Carton Connect</text>
-  <text class="sans" x="40" y="116" fill="#fff" fill-opacity=".7" font-size="15">Carton ordering portal for Primark's export programme at PAC-D. Replaced email chains and spreadsheets.</text>
+  <text class="sans" x="40" y="116" fill="#fff" fill-opacity=".7" font-size="15">Carton ordering portal for Primark's export programme at PAC-D.</text>
   <g transform="translate(660 40)">
     <rect width="140" height="26" rx="13" fill="#00E5FF" fill-opacity=".1" stroke="#00E5FF" stroke-opacity=".4"/>
     <circle class="live" cx="16" cy="13" r="4" fill="#00E5FF"/>

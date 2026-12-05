@@ -6,6 +6,7 @@ without touching the file, so the last good panel stays up.
 import html
 import json
 import os
+import re
 import sys
 import urllib.request
 
@@ -18,8 +19,9 @@ def clip(text, n=MAX):
     return text if len(text) <= n else text[:n] + "…"
 
 
-def esc(text):
-    return html.escape(clip(text), quote=True)
+def esc(text, n=MAX):
+    text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", text)  # illegal in XML
+    return html.escape(clip(text, n), quote=True)
 
 
 def get(path, token):
@@ -38,11 +40,14 @@ def fetch(user, token):
         if ev["type"] != "PushEvent":
             continue
         repo, payload = ev["repo"]["name"], ev["payload"]
-        if payload.get("commits"):
-            msg = payload["commits"][-1]["message"]
-        else:  # newer event payloads omit the commit list; look up the head commit
-            msg = get(f"/repos/{repo}/commits/{payload['head']}", token)["commit"]["message"]
-        if msg.startswith("chore: refresh now panel"):
+        if repo.lower() == f"{user}/{user}".lower():  # profile README edits aren't news
+            continue
+        try:
+            if payload.get("commits"):
+                msg = payload["commits"][-1]["message"]
+            else:  # newer event payloads omit the commit list; look up the head commit
+                msg = get(f"/repos/{repo}/commits/{payload['head']}", token)["commit"]["message"]
+        except Exception:  # repo deleted, made private, or force-pushed: try the next event
             continue
         last_commit = {"repo": repo.split("/", 1)[1], "message": msg.splitlines()[0]}
         stamps.append(ev["created_at"])
@@ -55,14 +60,14 @@ def render(data):
     rows = "\n".join(
         f'    <g transform="translate(470 {64 + i * 28})"><g style="animation-delay:{0.3 + i * 0.15:.2f}s" class="in">'
         f'<circle cx="0" cy="-4" r="3" fill="#00E5FF"/>'
-        f'<text x="14" y="0" class="mono" font-size="14" fill="#fff" fill-opacity=".85">{esc(r["name"])}</text>'
+        f'<text x="14" y="0" class="mono" font-size="14" fill="#fff" fill-opacity=".85">{esc(r["name"], 26)}</text>'
         f'<text x="330" y="0" class="mono" font-size="12" fill="#fff" fill-opacity=".45" text-anchor="end">{esc(r["pushed_at"][:10])}</text>'
         f'</g></g>'
         for i, r in enumerate(data["repos"]))
     c = data["last_commit"]
     commit = (f'<text x="40" y="112" class="mono" font-size="13" fill="#00E5FF">{esc(c["repo"])}</text>'
-              f'<text x="40" y="132" class="sans" font-size="15" fill="#fff" fill-opacity=".85">“{esc(c["message"])}”</text>'
-              if c else '<text x="40" y="122" class="sans" font-size="15" fill="#fff" fill-opacity=".5">No public commits this week.</text>')
+              f'<text x="40" y="132" class="sans" font-size="15" fill="#fff" fill-opacity=".85">“{esc(c["message"], 40)}”</text>'
+              if c else '<text x="40" y="122" class="sans" font-size="15" fill="#fff" fill-opacity=".5">No recent public commits.</text>')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="160" viewBox="0 0 840 160" role="img" aria-label="Now: last active {esc(data["active"])}">
   <style>
     .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}

@@ -2,7 +2,7 @@
   <style>
     .c { fill: #fff; fill-opacity: .12; animation: ev 7s steps(1) infinite; }
     @keyframes ev { 0% { fill: #fff; fill-opacity: .12; } 8%, 85% { fill: #00E5FF; fill-opacity: 1; } 100% { fill: #fff; fill-opacity: .12; } }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .c { fill: #00E5FF; fill-opacity: 1; } }
   </style>
   <rect width="270" height="190" rx="12" fill="#111111"/>
   <rect x=".5" y=".5" width="269" height="189" rx="12" fill="none" stroke="#00E5FF" stroke-opacity=".18"/>

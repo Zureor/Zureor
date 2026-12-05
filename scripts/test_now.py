@@ -51,6 +51,39 @@ class TestNow(unittest.TestCase):
         self.assertEqual(data["active"], "2026-12-03")
         self.assertEqual(data["last_commit"], {"repo": "tool", "message": "fix: x"})
 
+    def test_bad_push_event_is_skipped(self):
+        events = [
+            {"type": "PushEvent", "created_at": "2026-12-04T00:00:00Z", "repo": {"name": "Zureor/gone"}, "payload": {"head": "dead"}},
+            {"type": "PushEvent", "created_at": "2026-12-04T00:00:00Z", "repo": {"name": "Zureor/nohead"}, "payload": {}},
+            {"type": "PushEvent", "created_at": "2026-12-04T00:00:00Z", "repo": {"name": "Zureor/Zureor"}, "payload": {"commits": [{"message": "readme tweak"}]}},
+            {"type": "PushEvent", "created_at": "2026-12-02T00:00:00Z", "repo": {"name": "Zureor/ok"}, "payload": {"head": "abc"}},
+        ]
+
+        def fake_get(path, token):
+            if "/repos?" in path:
+                return []
+            if path.endswith("/events/public?per_page=50"):
+                return events
+            if "/gone/" in path:
+                raise OSError("404")
+            return {"commit": {"message": "feat: works"}}
+        with mock.patch.object(now, "get", fake_get):
+            data = now.fetch("Zureor", None)
+        self.assertEqual(data["last_commit"], {"repo": "ok", "message": "feat: works"})
+
+    def test_strips_control_chars(self):
+        svg = now.render(dict(DATA, last_commit={"repo": "x", "message": "a\x1bb\x0bc"}))
+        xml.dom.minidom.parseString(svg)
+        self.assertIn("abc", svg)
+
+    def test_column_widths(self):
+        svg = now.render(dict(DATA, repos=[{"name": "R" * 40, "pushed_at": "2026-12-01T00:00:00Z"}],
+                              last_commit={"repo": "x", "message": "M" * 60}))
+        self.assertIn("R" * 26 + "…", svg)
+        self.assertNotIn("R" * 27, svg)
+        self.assertIn("M" * 40 + "…", svg)
+        self.assertNotIn("M" * 41, svg)
+
     def test_api_failure_writes_nothing(self):
         with tempfile.TemporaryDirectory() as d:
             out = os.path.join(d, "now.svg")
