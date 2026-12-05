@@ -89,14 +89,98 @@ class TestNow(unittest.TestCase):
             out = os.path.join(d, "now.svg")
             with open(out, "w") as f:
                 f.write("OLD")
-            with mock.patch("urllib.request.urlopen", side_effect=OSError("down")), \
-                    mock.patch.object(now, "OUT", out):
+            with mock.patch("urllib.request.urlopen", side_effect=OSError("down")),                     mock.patch.object(now, "ASSETS", d),                     mock.patch.dict(os.environ, {"LIGHTHOUSE_JSON": os.path.join(d, "missing.json")}):
                 with self.assertRaises(SystemExit) as cm:
                     now.main()
             self.assertNotEqual(cm.exception.code, 0)
             with open(out) as f:
                 self.assertEqual(f.read(), "OLD")
+            self.assertEqual(sorted(os.listdir(d)), ["now.svg"])
 
+    def test_one_failing_panel_keeps_others(self):
+        with tempfile.TemporaryDirectory() as d:
+            with mock.patch.object(now, "PANELS", {
+                "a.svg": lambda u, t: "<svg/>",
+                "b.svg": lambda u, t: (_ for _ in ()).throw(OSError("down")),
+            }), mock.patch.object(now, "ASSETS", d):
+                now.main()  # no SystemExit: at least one panel worked
+            self.assertEqual(sorted(os.listdir(d)), ["a.svg"])
+
+
+def days(counts, start="2026-01-01"):
+    import datetime
+    d0 = datetime.date.fromisoformat(start)
+    return [{"date": (d0 + datetime.timedelta(i)).isoformat(), "count": c} for i, c in enumerate(counts)]
+
+
+class TestCalendar(unittest.TestCase):
+    def test_stats(self):
+        s = now.calendar_stats(days([1, 2, 0, 3, 4, 5, 0, 7, 1]))
+        self.assertEqual(s, {"total": 23, "longest": 3, "current": 2, "best": 7, "best_date": "2026-01-08"})
+
+    def test_current_streak_ignores_empty_today(self):
+        self.assertEqual(now.calendar_stats(days([1, 1, 0]))["current"], 2)
+
+    def test_render_calendar(self):
+        svg = now.render_calendar(days([i % 5 for i in range(364)]))
+        xml.dom.minidom.parseString(svg)
+        self.assertIn(">726<", svg)  # total contributions shown
+
+    def test_render_calendar_all_zero(self):
+        xml.dom.minidom.parseString(now.render_calendar(days([0] * 364)))
+
+
+class TestLanguages(unittest.TestCase):
+    def test_share(self):
+        totals = {"TypeScript": 600, "Python": 200, "Java": 100, "C#": 40, "PHP": 30, "HTML": 20, "CSS": 6, "Shell": 4}
+        share = now.language_share(totals)
+        self.assertEqual([n for n, _ in share], ["TypeScript", "Python", "Java", "C#", "PHP", "HTML", "Other"])
+        self.assertAlmostEqual(sum(p for _, p in share), 100.0)
+        self.assertAlmostEqual(dict(share)["Other"], 1.0)
+
+    def test_unreadable_repo_is_skipped(self):
+        def fake_get(path, token):
+            if "/repos?" in path:
+                return [{"name": "ok", "full_name": "Zureor/ok", "fork": False},
+                        {"name": "blocked", "full_name": "Zureor/blocked", "fork": False},
+                        {"name": "forked", "full_name": "Zureor/forked", "fork": True}]
+            if "blocked" in path:
+                raise OSError("HTTP Error 403")
+            if "forked" in path:
+                return {"Go": 999}
+            return {"Python": 10}
+        with mock.patch.object(now, "get", fake_get):
+            svg = now.languages_panel("Zureor", None)
+        self.assertIn("Python", svg)
+        self.assertNotIn("Go", svg)
+
+    def test_render_languages(self):
+        svg = now.render_languages([("TypeScript", 60.0), ("C#", 25.0), ("Other", 15.0)])
+        xml.dom.minidom.parseString(svg)
+        self.assertIn("TypeScript", svg)
+        self.assertIn("C#", svg)
+        self.assertIn("60.0%", svg)
+
+
+class TestPagespeed(unittest.TestCase):
+    REPORT = {"categories": {
+        "performance": {"score": 0.91}, "accessibility": {"score": 1},
+        "best-practices": {"score": 0.96}, "seo": {"score": 0.92}}}
+
+    def test_scores(self):
+        self.assertEqual(now.lighthouse_scores(self.REPORT),
+                         [("Performance", 91), ("Accessibility", 100), ("Best Practices", 96), ("SEO", 92)])
+
+    def test_missing_score_fails(self):
+        bad = {"categories": {"performance": {"score": None}}}
+        with self.assertRaises(ValueError):
+            now.lighthouse_scores(bad)
+
+    def test_render_pagespeed(self):
+        svg = now.render_pagespeed(now.lighthouse_scores(self.REPORT))
+        xml.dom.minidom.parseString(svg)
+        for v in ("91", "100", "96", "92"):
+            self.assertIn(f">{v}<", svg)
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,4 +1,4 @@
-name: Refresh now panel
+name: Refresh profile panels
 
 on:
   schedule:
@@ -20,12 +20,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Lighthouse (desktop) for ev1shoaib.com
+        continue-on-error: true  # a failed run just keeps yesterday's panel
+        run: >
+          npx -y lighthouse@12 https://ev1shoaib.com --preset=desktop
+          --only-categories=performance,accessibility,best-practices,seo
+          --output=json --output-path=lighthouse.json --quiet
+          --chrome-flags="--headless=new --no-sandbox"
       - run: python -m unittest scripts/test_now.py
       - run: python scripts/now.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LIGHTHOUSE_JSON: lighthouse.json
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git diff --quiet || (git commit -am "chore: refresh now panel" && git pull --rebase && git push)
+          git add assets
+          git diff --cached --quiet || (git commit -m "chore: refresh profile panels" && git pull --rebase && git push)

@@ -29,6 +29,15 @@
 </p>
 
 <p align="center">
+  <img src="assets/calendar.svg" width="100%" alt="Contribution calendar for the last 12 months, drawn in 3D">
+</p>
+
+<p align="center">
+  <img src="assets/languages.svg" width="49%" alt="Languages across public repositories">
+  <a href="https://ev1shoaib.com"><img src="assets/pagespeed.svg" width="49%" alt="Lighthouse scores for ev1shoaib.com"></a>
+</p>
+
+<p align="center">
   <img src="assets/now.svg" width="100%" alt="What I'm working on now, refreshed daily">
 </p>
 
