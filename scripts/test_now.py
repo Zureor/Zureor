@@ -169,18 +169,24 @@ class TestPagespeed(unittest.TestCase):
 
     def test_scores(self):
         self.assertEqual(now.lighthouse_scores(self.REPORT),
-                         [("Performance", 91), ("Accessibility", 100), ("Best Practices", 96), ("SEO", 92)])
+                         [("Accessibility", 100), ("Best Practices", 96), ("SEO", 92)])
+
+    def test_performance_not_required(self):
+        report = {"categories": {"accessibility": {"score": 1}, "best-practices": {"score": 1}, "seo": {"score": 1}}}
+        self.assertEqual(len(now.lighthouse_scores(report)), 3)
 
     def test_missing_score_fails(self):
-        bad = {"categories": {"performance": {"score": None}}}
+        bad = {"categories": {"accessibility": {"score": None}}}
         with self.assertRaises(ValueError):
             now.lighthouse_scores(bad)
 
     def test_render_pagespeed(self):
         svg = now.render_pagespeed(now.lighthouse_scores(self.REPORT))
         xml.dom.minidom.parseString(svg)
-        for v in ("91", "100", "96", "92"):
+        for v in ("100", "96", "92"):
             self.assertIn(f">{v}<", svg)
+        self.assertNotIn("Performance", svg)
+        self.assertNotIn(">91<", svg)
 
 if __name__ == "__main__":
     unittest.main()

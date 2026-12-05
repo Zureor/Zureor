@@ -27,7 +27,7 @@ jobs:
         continue-on-error: true  # a failed run just keeps yesterday's panel
         run: >
           npx -y lighthouse@12 https://ev1shoaib.com --preset=desktop
-          --only-categories=performance,accessibility,best-practices,seo
+          --only-categories=accessibility,best-practices,seo
           --output=json --output-path=lighthouse.json --quiet
           --chrome-flags="--headless=new --no-sandbox"
       - run: python -m unittest scripts/test_now.py

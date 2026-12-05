@@ -253,8 +253,9 @@ def languages_panel(user, token):
 
 # ---- Lighthouse ----
 
-CATEGORIES = [("performance", "Performance"), ("accessibility", "Accessibility"),
-              ("best-practices", "Best Practices"), ("seo", "SEO")]
+# Performance is left out on purpose: GitHub's runners score the WebGL-heavy site
+# far below real devices, so a daily red ring would mislead.
+CATEGORIES = [("accessibility", "Accessibility"), ("best-practices", "Best Practices"), ("seo", "SEO")]
 
 
 def lighthouse_scores(report):
@@ -271,7 +272,7 @@ def render_pagespeed(scores, day=None):
     circ = 188.5
     rings = []
     for i, (label, v) in enumerate(scores):
-        cx = 65 + i * 95
+        cx = 85 + i * 122
         color = CYAN if v >= 90 else "#FFB020" if v >= 50 else "#FF3766"
         rings.append(
             f'  <circle cx="{cx}" cy="100" r="30" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="5"/>\n'
